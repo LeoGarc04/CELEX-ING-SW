@@ -1,119 +1,60 @@
-# CELEX · ESIME Culhuacán
+# CELEX ESIME Culhuacán
 
-Sistema de control y gestión de inscripciones a cursos de idiomas. Permite crear cuentas, entrar a la sala de espera y fila virtual, registrar preferencias, enviar pagos y descargar comprobantes. También incluye herramientas para administración y profesores.
+Sistema para gestionar inscripciones a cursos de idiomas: registro de alumnos, sala de espera, fila virtual, pagos, examen de colocación y comprobantes. Incluye paneles para administración y profesores.
 
-![Java 17](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.2-green)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
-![Thymeleaf](https://img.shields.io/badge/Interfaz-Thymeleaf%20%2B%20Bootstrap-teal)
+## Empieza aquí
 
-## Documentación
-
-| Necesito… | Consultar |
+| Quiero… | Abrir |
 |---|---|
-| Instalar o actualizar el sistema, configurar correo y base de datos | [Manual de instalación](docs/INSTALACION.md) |
-| Inscribirme, revisar pagos, administrar convocatorias o consultar grupos como profesor | [Manual de uso por roles](docs/MANUAL_USO.md) |
-| Entender dónde modificar el código | [Organización del proyecto](#organización-del-proyecto) |
-| Solucionar un problema de arranque o inscripción | [Errores frecuentes](docs/INSTALACION.md#problemas-frecuentes) y [ayuda de uso](docs/MANUAL_USO.md#problemas-al-usar-el-sistema) |
+| Descargar el proyecto | [Descargar ZIP](https://github.com/LeoGarc04/CELEX-ING-SW/archive/refs/heads/main.zip) |
+| Instalarlo por primera vez | [Manual de instalación](docs/INSTALACION.md#instalación-por-primera-vez) |
+| Abrir una instalación que ya funciona | [Encender CELEX](docs/INSTALACION.md#abrir-celex-otro-día) |
+| Usarlo como alumno | [Guía del alumno](docs/MANUAL_USO.md#alumno) |
+| Administrar inscripciones | [Guía del administrador](docs/MANUAL_USO.md#administrador) |
+| Consultar mis grupos como profesor | [Guía del profesor](docs/MANUAL_USO.md#profesor) |
+| Actualizarlo o comprobar respaldos | [Mantenimiento](docs/INSTALACION.md#mantenimiento) |
+| Modificar el código | [Guía para el equipo](#para-modificar-el-código) |
+
+Lee solo la guía que corresponda a tu tarea. Cada procedimiento indica dónde entrar, qué hacer y qué resultado debes obtener.
+
+## Qué necesitas para instalarlo
+
+**Java JDK 17**, **MySQL Server 8.0** y una cuenta de correo para enviar verificaciones. El manual incluye los enlaces oficiales de descarga. Maven ya viene preparado en el proyecto; no se instala por separado.
 
 > [!IMPORTANT]
-> GitHub contiene el código. Las cuentas, contraseñas de conexión, inscripciones, documentos y respaldos se trasladan por separado y de forma privada. Descargar el proyecto no copia la base llena.
+> GitHub contiene el código, no la base llena. Los usuarios, inscripciones, documentos y contraseñas de conexión se trasladan mediante una copia privada. Las cuentas CELEX y las cuentas MySQL tienen contraseñas diferentes.
 
-## Instalar y abrir
+## Cómo funciona la inscripción
 
-Necesitas **JDK 17**, **MySQL 8.0**, una cuenta de correo para enviar los códigos y acceso a internet para la primera compilación. La versión usada en el proyecto es MySQL 8.0.46. No necesitas instalar Maven por separado.
+1. El alumno crea y verifica su cuenta.
+2. Entra a la sala de espera y pasa a la fila al abrir la convocatoria.
+3. Cuando se habilita su atención, elige idioma, vía de ingreso, modalidad y horario disponibles.
+4. Envía el comprobante de pago.
+5. Administración revisa y confirma la asignación; el alumno consulta su estado y descarga el comprobante final.
 
-1. Descarga el ZIP desde **Code → Download ZIP** y extráelo, o clona el proyecto:
+El examen de colocación tiene su propio pago, cita y resultado. Después, la inscripción al curso se realiza por separado. La cantidad de personas que pueden inscribirse al mismo tiempo se configura por convocatoria; no limita a quienes esperan.
 
-   ```sh
-   git clone https://github.com/LeoGarc04/CELEX-ING-SW.git
-   cd CELEX-ING-SW
-   ```
+## Para modificar el código
 
-2. Sigue el [manual de instalación](docs/INSTALACION.md) para crear la base y completar `application-local.properties`.
-3. Compila desde la carpeta principal:
+| Quiero cambiar… | Carpeta o archivo |
+|---|---|
+| Una pantalla o sus textos | `src/main/resources/templates/` |
+| Estilos, botones o comportamiento visual | `src/main/resources/static/` |
+| Las acciones que recibe el servidor | `src/main/java/mx/ipn/esime/celex/web/` |
+| Reglas de fila, inscripción, pagos o permisos | `src/main/java/mx/ipn/esime/celex/service/` |
+| Consultas a la base | `src/main/java/mx/ipn/esime/celex/repository/` |
+| Cambios a las tablas | `database/migrations/` |
+| Herramientas y dependencias | `pom.xml` |
 
-   **Windows (PowerShell):**
+El servidor usa Java 17 y Spring Boot 4.1.2. Las pantallas usan Thymeleaf, Bootstrap y JavaScript; los datos se guardan en MySQL. OpenPDF genera comprobantes y ZXing crea los QR.
 
-   ```powershell
-   .\mvnw.cmd clean package
-   ```
-
-   **macOS o Linux:**
-
-   ```sh
-   chmod +x mvnw
-   ./mvnw clean package
-   ```
-
-4. Inicia el sistema:
-
-   ```sh
-   java -jar target/celex-0.0.1-SNAPSHOT.jar --spring.profiles.active=local --spring.config.additional-location=file:./application-local.properties
-   ```
-
-5. Abre [CELEX local](http://localhost:8080/login). Mantén la aplicación en ejecución. Para detenerla usa **Ctrl+C**.
-
-También puedes abrir la carpeta en **Visual Studio Code → Ejecutar y depurar → CELEX · Ejecutar y depurar localmente → F5**, una vez completada la configuración. Necesitas la extensión **Extension Pack for Java**. VS Code sigue mostrando los mensajes en su terminal integrada.
-
-## Qué incluye el sistema
-
-- **Alumno:** registro y código de seis dígitos, perfil, sala de espera, fila, preferencias de inscripción, colocación, pagos, beca, trámites, calendario, mapa curricular y comprobantes propios.
-- **Administrador:** convocatorias y grupos, activación o desactivación, niveles, resultados de colocación, becas, revisión de pagos por estado, perfiles, reportes y respaldos según sus permisos.
-- **Profesor:** grupos asignados, horarios, alumnos confirmados y registro de calificaciones.
-
-En la versión actual, cada convocatoria permite definir cuántas personas pueden inscribirse al mismo tiempo. Ese número **no limita a quienes esperan**. La sala muestra la cuenta regresiva antes de abrir; después organiza la fila por intervalos de cinco segundos y aplica la prioridad registrada. Se puede salir voluntariamente y volver al panel; al regresar se conserva el folio y se recibe una nueva posición.
-
-La inscripción termina de capturarse al enviar el comprobante de pago. Administración revisa en un plazo de 48 horas y confirma la asignación. El estado se puede consultar siempre. Si rechaza el pago, el plazo para corregir es de 48 horas desde el rechazo.
-
-## Organización del proyecto
-
-```text
-CELEX-ING-SW/
-├── src/main/java/mx/ipn/esime/celex/
-│   ├── web/               # Recibe las acciones de las pantallas
-│   ├── service/           # Reglas de inscripción, fila, pagos y permisos
-│   ├── repository/        # Consultas a la base de datos
-│   └── config/            # Seguridad y configuración general
-├── src/main/resources/
-│   ├── templates/         # Pantallas HTML
-│   ├── static/            # Estilos, JavaScript e imágenes
-│   └── application.properties
-├── src/test/              # Pruebas del sistema
-├── database/              # Tablas y cambios para bases antiguas
-├── scripts/               # Asistentes de inicio, correo y restauración
-├── docs/                  # Manuales de instalación y uso
-├── .vscode/               # Opciones para ejecutar desde VS Code
-├── application-local.example.properties # Plantilla sin contraseñas reales
-├── pom.xml                # Herramientas y dependencias del proyecto
-└── mvnw / mvnw.cmd        # Compila y ejecuta las pruebas
-```
-
-```mermaid
-flowchart LR
-    A[Navegador] --> B[Pantallas HTML]
-    B --> C[Acciones y reglas en Java]
-    C --> D[(MySQL)]
-    C --> E[Documentos privados y PDF]
-    C --> F[Correo de notificaciones]
-```
-
-Java y Spring Boot ejecutan el servidor; Thymeleaf, Bootstrap y JavaScript forman la interfaz; MySQL guarda los datos. OpenPDF genera comprobantes y ZXing crea los códigos QR. Maven descarga las dependencias y compila el proyecto.
-
-## Modificar el código
-
-- **Texto o diseño:** busca la pantalla en `templates/` y los estilos en `static/`.
-- **Botón o pantalla nueva:** agrega su HTML y la acción correspondiente en `web/`. Coloca las reglas en `service/` y comprueba los permisos.
-- **Reglas de fila, inscripción o pago:** revisa `QueueService`, `IntakeService`, `EnrollmentService` y `PaymentService` en `service/`.
-- **Cambios a la base:** prepara una migración en `database/migrations/`. El sistema valida la estructura; no agrega columnas automáticamente.
-
-Usa nombres claros y sigue el estilo de los archivos existentes. Antes de compartir cambios ejecuta `./mvnw test` o `.\mvnw.cmd test` en Windows. Las pruebas generales usan una base temporal y correo simulado: no prueban por sí solas la instalación en otro equipo ni el correo real. Las pruebas MySQL requieren una base desechable y configuración aparte; nunca deben apuntar a datos reales.
+Usa nombres claros y conserva el estilo del proyecto. Revisa los permisos al agregar una acción. Para validar cambios, ejecuta `./mvnw test` o `.\mvnw.cmd test` en Windows. Las pruebas generales usan una base temporal y correo simulado; las de MySQL requieren configuración separada y una base desechable.
 
 > [!WARNING]
-> No publiques `application-local.properties`, `.env`, `.celex-setup.json`, `storage/` ni `backups/`. No borres documentos ni ejecutes el esquema inicial sobre una base llena. Las contraseñas de alumnos se guardan protegidas y no se pueden consultar en texto original.
+> No publiques `application-local.properties`, `.env`, `.celex-setup.json`, `storage/` ni `backups/`. No ejecutes el esquema inicial sobre una base con información. El sistema valida las tablas y no agrega columnas automáticamente.
 
 ## Acceso por internet
 
-GitHub guarda el proyecto; no aloja este servidor Java y MySQL. `Publicar-CELEX.command` utiliza **TryCloudflare** en macOS y necesita `.tools/cloudflared`, MySQL y la configuración local. No utiliza ngrok ni su authtoken. El enlace es temporal y requiere que la computadora y la aplicación sigan encendidas con internet.
+GitHub guarda el proyecto; no ejecuta este servidor Java y MySQL. El asistente macOS `Publicar-CELEX.command` usa TryCloudflare y requiere `.tools/cloudflared`, la configuración local y MySQL. El enlace cambia al reiniciar y funciona mientras el equipo y la aplicación sigan encendidos con internet. No usa ngrok ni su authtoken.
 
-Para una dirección permanente y acceso con la computadora apagada se necesita un servidor independiente. El alojamiento definitivo y su disponibilidad deben validarse por separado.
+Para una dirección permanente y acceso con el equipo apagado se necesita alojamiento independiente. Su disponibilidad y rendimiento deben comprobarse en ese entorno.

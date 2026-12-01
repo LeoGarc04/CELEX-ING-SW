@@ -1,141 +1,180 @@
-# Manual de uso · CELEX ESIME Culhuacán
+# Manual de uso de CELEX
 
-Guía para alumnos, administradores y profesores. Actualizada el 30 de noviembre de 2026, de acuerdo con la versión de trabajo del sistema. Para instalarlo consulta el [manual de instalación](INSTALACION.md).
+Actualizado el 1 de diciembre de 2026. Busca tu rol y abre la tarea que necesitas; no hace falta leer todo el manual. Si el sistema aún no está instalado, empieza por [Instalación](INSTALACION.md).
 
-## Índice
+## Elige tu tarea
 
-- [Alumno](#alumno)
-- [Administrador](#administrador)
-- [Profesor](#profesor)
-- [Cuotas](#cuotas)
-- [Problemas al usar el sistema](#problemas-al-usar-el-sistema)
+| Soy… | Necesito… |
+|---|---|
+| Alumno | [Crear cuenta](#crear-cuenta) · [Entrar o salir de la fila](#entrar-o-salir-de-la-fila) · [Inscribirme y pagar](#inscribirme-y-pagar) · [Ver mi estado](#consultar-el-estado-y-corregir-un-pago) · [Examen de colocación](#presentar-examen-de-colocación) |
+| Administrador | [Habilitar convocatoria](#crear-y-habilitar-una-convocatoria) · [Administrar grupos](#editar-activar-o-desactivar-grupos) · [Revisar pagos](#revisar-solicitudes-y-pagos) · [Publicar resultado de examen](#publicar-resultados-de-colocación) |
+| Profesor | [Consultar grupos y alumnos](#profesor) |
+| Cualquier rol | [Resolver un problema](#problemas-de-uso) |
 
 ## Alumno
 
-### Crear y verificar tu cuenta
+### Crear cuenta
 
-1. Abre el enlace que comparta CELEX y elige **Crear cuenta**.
-2. Captura tu nombre empezando por apellido paterno, apellido materno y nombres, fecha de nacimiento y teléfono. Debes tener al menos 15 años.
-3. Si eres alumno IPN, utiliza boleta de diez dígitos y correo que termine en `@alumno.ipn.mx`. Si eres público general, utiliza CURP y correo personal; no necesitas boleta.
-4. Crea una contraseña con al menos ocho caracteres, una mayúscula y un número.
-5. Envía el formulario e introduce el código de seis dígitos que recibas por correo. Tiene validez de 15 minutos. Si hace falta, solicita uno nuevo: el anterior dejará de funcionar.
-6. Inicia sesión con el correo y contraseña de esa cuenta.
+**Dónde:** pantalla de acceso, opción **Crear cuenta**.
 
-En **Mi perfil** puedes cambiar nombre, teléfono y contraseña. El cambio de contraseña solicita la actual. El correo, CURP y boleta no se cambian desde esta opción. **Acceso y recuperación** deja de mostrarse después de iniciar sesión.
+1. Captura apellido paterno, apellido materno y nombres, fecha de nacimiento y teléfono. Debes tener al menos 15 años.
+2. Selecciona tu tipo de registro: IPN requiere boleta de diez dígitos y correo `@alumno.ipn.mx`; público general requiere CURP y correo personal, sin boleta.
+3. Crea una contraseña de al menos ocho caracteres, una mayúscula y un número. Envía el formulario.
+4. Captura el código de seis dígitos que llega a tu correo. Dura 15 minutos; si solicitas otro, el anterior deja de funcionar.
+5. Inicia sesión con tu correo y contraseña.
 
-### Entrar a la sala y fila virtual
+**Resultado esperado:** cuenta activa y acceso al panel. Si olvidaste la contraseña, usa **Recuperar contraseña** en la pantalla de acceso.
 
-1. En el panel, selecciona una convocatoria habilitada. Las cerradas o vencidas no se ofrecen para una nueva inscripción.
-2. Antes de la apertura entrarás a una **sala de espera** con cuenta regresiva. Mantén la página abierta; al llegar la hora pasarás automáticamente al proceso de fila.
-3. Durante unos segundos se organizan las posiciones. El sistema agrupa entradas en intervalos de cinco segundos y aplica la prioridad registrada.
-4. En la fila verás tu folio y **posición actual**, que se actualiza automáticamente. La indicación **Tienes prioridad** aparece únicamente para categorías preferentes.
-5. Cuando se habilite tu atención, continúa a las preferencias de inscripción.
+### Entrar o salir de la fila
 
-El administrador define cuántas personas pueden completar este paso al mismo tiempo. La espera no tiene un límite de usuarios. La prioridad sigue este orden: becarios, primero por mayor puntaje; externos con promedio anterior mayor a nueve; alumnos nuevos; resto. Ser IPN por sí solo no agrega una categoría de prioridad.
+**Dónde:** **Inicio → Convocatorias**. Necesitas una cuenta activa y una convocatoria habilitada.
 
-Puedes pulsar **Salir de la sala o fila y volver al panel** para consultar otras secciones. Al confirmar pierdes tu lugar. Si vuelves a entrar, conservas el folio y recibes una nueva posición. Esto no cancela una solicitud ya enviada. Si solo pierdes la conexión, la reserva de fila se conserva hasta tres minutos.
+1. Pulsa **Entrar a sala de espera** antes de la apertura, o **Ingresar a la fila** cuando ya esté abierta.
+2. Mantén la página abierta. La sala muestra la cuenta regresiva y pasa automáticamente al proceso de fila.
+3. Espera a que se organice tu entrada. Verás tu folio y la **posición actual**, que se actualiza sola.
+4. Cuando se habilite, pulsa **Continuar con mi inscripción**.
 
-### Elegir inscripción y enviar el pago
+**Resultado esperado:** puedes pasar a las opciones disponibles cuando se habilita tu atención.
 
-1. Selecciona idioma y **vía de ingreso**: inscripción directa o examen de colocación.
-2. Si no tienes historial de ese idioma, puedes comenzar en **Introductorio para inglés** o **Básico 1 para otros idiomas**, o elegir colocación. Si ya tienes historial, se ofrece la continuación o repetición autorizada según tus registros; si falta una calificación o hay una restricción, consulta a CELEX.
-3. Para curso, elige modalidad y horario entre las opciones publicadas con cupo. Son preferencias: administración confirma la asignación definitiva.
-4. Revisa la cuota de tu solicitud y la guía de pago. Paga únicamente cuando exista una opción disponible para tu nivel.
-5. Adjunta el comprobante en PDF, JPG o PNG de hasta 2 MB. Captura fecha e importe; no necesitas escribir manualmente una referencia bancaria.
-6. Pulsa **Enviar solicitud a revisión**. Con esto termina tu captura. Conserva el folio.
+**Para regresar al panel:** pulsa **Salir de la sala o fila y volver al panel** y confirma. Pierdes tu lugar; al volver conservas el folio y recibes una nueva posición. Esto no cancela una solicitud ya enviada. Si solo pierdes conexión, el lugar se conserva hasta tres minutos.
 
-Las solicitudes antiguas pueden conservar pantallas y documentos diferentes, incluida identificación. Sigue lo que indique tu propia solicitud.
+<details>
+<summary>Cómo funcionan la prioridad y las inscripciones simultáneas</summary>
 
-### Consultar el resultado de revisión
+El administrador configura cuántas personas pueden inscribirse al mismo tiempo. Ese número no limita a quienes esperan. Las entradas se agrupan en intervalos de cinco segundos; las posteriores no desplazan a intervalos anteriores ni a una atención iniciada.
 
-Puedes consultar la solicitud en cualquier momento; no debes esperar 48 horas para abrirla. Ese es el plazo de revisión administrativa.
+El orden es: becarios por mayor puntaje, externos con promedio anterior mayor a nueve, alumnos nuevos y resto. Los empates respetan la llegada. **Tienes prioridad** aparece solo para categorías preferentes; ser IPN por sí solo no agrega una categoría.
 
-- **Pendiente de revisión:** CELEX aún debe revisar el pago y asignar grupo, horario y profesor.
-- **Pago rechazado / En proceso por corrección:** lee las observaciones y vuelve a adjuntar lo solicitado antes de la fecha límite. Tienes 48 horas exactas desde el rechazo, incluidos fines de semana y festivos. Si vence el plazo, se cancela la solicitud y se libera el lugar.
-- **Confirmada:** descarga el comprobante oficial desde la solicitud o el enlace del correo, iniciando sesión con la misma cuenta. Incluye tus datos de grupo y el QR.
+</details>
 
-La aprobación no ocurre automáticamente por transcurrir 48 horas. Si el plazo se excede, contacta a CELEX.
+### Inscribirme y pagar
 
-### Si elegiste examen de colocación
+**Dónde:** después de la fila, en **Elige cómo quieres estudiar**.
 
-1. Elige el nivel al que quieres presentar el examen **una sola vez en la primera pantalla**. El máximo es **Avanzado 1**.
-2. Envía el pago del examen. CELEX revisa y asigna profesor, aula, día y horario. Descarga tu comprobante de examen; debe mostrar el nivel que solicitaste.
-3. Presenta el examen. Administración publica tu resultado y el nivel asignado. Recibirás aviso por correo y podrás descargar el comprobante de resultado.
-4. Para inscribirte al curso, abre tu solicitud de examen y elige modalidad y horario de un grupo activo con cupo para el idioma y nivel asignado, en la misma convocatoria. Si todavía no existe, espera su publicación; tu resultado se conserva y no se habilita el pago del curso.
-5. Envía un **nuevo comprobante de pago del curso**. El pago del examen y el del curso son independientes. No vuelves a pasar por la fila.
-6. Una vez aprobado el curso y su asignación, descarga el comprobante final con grupo, nivel, profesor, horario, aula e inicio de clases.
+1. Elige idioma y vía de ingreso: **inscripción directa o examen de colocación**.
+2. Para inscripción directa, elige modalidad y horario entre las opciones publicadas con cupo. Sin historial empiezas en Introductorio para inglés o Básico 1 para otros idiomas. Con historial se ofrece la continuación o repetición autorizada; una restricción o calificación faltante requiere revisión de CELEX.
+3. Revisa la cuota de tu solicitud y la guía de pago.
+4. Adjunta el comprobante PDF, JPG o PNG de hasta 2 MB. Captura fecha e importe; no escribas una referencia bancaria manual.
+5. Pulsa **Enviar solicitud a revisión** y conserva el folio.
 
-### Beca, trámites y otras consultas
+**Resultado esperado:** tu captura termina y la solicitud queda pendiente de revisión. La modalidad y el horario son preferencias: administración confirma la asignación definitiva. Las solicitudes antiguas pueden conservar el documento de identificación; sigue lo que pida tu propia pantalla.
 
-- **Beca:** si eres alumno IPN y solicitaste la beca para esa convocatoria, CELEX revisa el resultado. Cuando se te asigna como beneficiario, se refleja en el perfil y se notifica por correo. La beca cubre el curso; examen y trámites conservan sus cuotas.
-- **Trámites:** elige historial, constancia, validación o diploma, revisa la cuota y adjunta el pago cuando corresponda. Validación es gratuita y no exige comprobante de pago. Consulta después la resolución.
-- **Calendario, mapa curricular e historial de pagos:** se consultan desde el menú de tu cuenta. El mapa muestra inglés y los demás idiomas con los niveles configurados por CELEX.
+### Consultar el estado y corregir un pago
+
+**Dónde:** **Inicio → Mis solicitudes → Ver solicitud y documentos**. Puedes consultar siempre; no tienes que esperar 48 horas para entrar.
+
+| Veo… | Qué hago |
+|---|---|
+| Pendiente de revisión | Esperar la revisión de CELEX, cuyo plazo es de 48 horas desde el envío. |
+| Pago rechazado o corrección pendiente | Leer observaciones y enviar la corrección antes de la fecha y hora indicadas. El plazo es de 48 horas exactas desde el rechazo, incluidos fines de semana y festivos. |
+| Confirmada | Descargar el comprobante oficial con QR, usando la misma cuenta titular. |
+| Cancelada | Revisar la causa y consultar a CELEX si necesito otra inscripción. |
+
+**Resultado esperado:** conoces el estado y tu siguiente acción. Si vence la corrección se cancela y libera el lugar. No hay aprobación automática al cumplirse 48 horas; si la revisión se retrasa, contacta a CELEX.
+
+### Presentar examen de colocación
+
+**Dónde:** elige **Examen de colocación** en la primera pantalla de inscripción.
+
+1. Selecciona una sola vez el nivel solicitado, como máximo **Avanzado 1**.
+2. Envía el pago del examen. Tras revisarlo, CELEX asigna profesor, aula, día y horario. Descarga el comprobante de examen: debe mostrar el nivel que elegiste.
+3. Presenta el examen y consulta el resultado publicado por administración. Recibirás aviso por correo; el resultado tiene su propio comprobante y nivel asignado, hasta Avanzado 1.
+4. Desde esa solicitud, continúa al curso del nivel asignado y elige modalidad y horario de un grupo activo con cupo, del mismo idioma y convocatoria. Si no existe, espera su publicación antes de pagar; el resultado se conserva.
+5. Envía un comprobante nuevo del **pago del curso**. No vuelves a pasar por la fila.
+6. Cuando CELEX apruebe el curso y su asignación, descarga el comprobante final.
+
+**Resultado esperado:** el comprobante final del curso muestra grupo, nivel, modalidad, profesor, aula, días, horario e inicio de clases. El pago y el comprobante del examen son independientes de los del curso.
+
+### Perfil, beca y otras consultas
+
+| Quiero… | Dónde y qué hacer |
+|---|---|
+| Cambiar mis datos | **Mi perfil**: nombre, teléfono y contraseña; para esta última necesitas la actual. Correo, CURP y boleta no se cambian aquí. |
+| Consultar mi beca | Si eres IPN y la solicitaste para esa convocatoria, revisa la resolución en tu perfil y correo. La beca de beneficiario cubre el curso; examen y trámites conservan sus cuotas. |
+| Pedir un trámite | **Trámites y servicios**: elegir trámite, revisar cuota y adjuntar pago cuando corresponda. Validación es gratuita y no exige comprobante de pago. |
+| Ver fechas, niveles o pagos | **Calendario**, **Mapa curricular** e **Historial de pagos** en el menú. El mapa muestra los idiomas y niveles configurados por CELEX. |
 
 ## Administrador
 
-Las opciones visibles dependen de los permisos de la cuenta. La designación del primer administrador se explica en el [manual de instalación](INSTALACION.md#primer-administrador). Un administrador inicia directamente en su panel.
+Las secciones dependen de tus permisos. Si es la primera instalación, consulta [Primer administrador](INSTALACION.md#primer-administrador). Al iniciar sesión entras directamente a tu panel.
 
-### Preparar una convocatoria
+### Crear y habilitar una convocatoria
 
-1. Revisa los idiomas y grupos en **Oferta académica**. Crea los necesarios o utiliza grupos existentes como plantillas al crear una convocatoria.
-2. En **Convocatorias**, registra nombre, apertura, cierre, inicio de clases, cupo de examen y **Personas que pueden inscribirse al mismo tiempo**. El valor inicial del formulario es diez; ajústalo según la operación. No limita la cantidad en espera.
-3. Asigna los grupos de la convocatoria y guarda. Revisa profesor, aula, días, horario y cupo.
-4. Guarda la configuración académica y pulsa **Habilitar convocatoria**. Una convocatoria en borrador no se ofrece a los alumnos. Si está vencida, corrige y guarda primero las fechas.
-5. Registra prioridades y becas antes de la apertura. Verifica con una cuenta de alumno que la convocatoria y sus opciones estén disponibles.
+**Dónde:** **Convocatorias**. Antes prepara grupos o plantillas en **Oferta académica**.
 
-### Administrar grupos y profesores
+1. Registra nombre, apertura, cierre, inicio de clases y cupo de examen por idioma.
+2. Define **Personas que pueden inscribirse al mismo tiempo**. El formulario comienza en diez; ajusta la cantidad según la operación. No es un límite para quienes esperan.
+3. Asigna los grupos que tendrá la convocatoria y guarda. Se conserva como borrador.
+4. Revisa grupos, cupos, profesores, aulas y fechas; guarda la configuración académica y pulsa **Habilitar convocatoria**. Si está vencida, corrige y guarda las fechas antes de habilitarla.
+5. Registra prioridades y becas antes de abrir. Comprueba el acceso con una cuenta de alumno.
 
-Busca con los filtros de convocatoria, idioma, nivel, modalidad y estado. También puedes buscar por grupo, profesor, aula u horario y utilizar la paginación.
+**Resultado esperado:** la convocatoria habilitada aparece para alumnos. Los borradores y las cerradas o vencidas no se ofrecen para nuevas inscripciones.
 
-- **Editar:** ajusta profesor, aula, días de lunes a sábado, horario y cupo. El sistema revisa cruces de profesor y aula.
-- **Desactivar / Activar:** impide o permite nuevas inscripciones; conserva los registros existentes.
-- **Eliminar:** se permite solo si el grupo no tiene solicitudes. Si ya las tiene, desactívalo.
-- **Asignar cuenta de profesor:** vincula una cuenta activa con perfil Profesor. Escribir únicamente el nombre del docente no le da acceso a las listas.
+### Editar, activar o desactivar grupos
 
-Los grupos deben pertenecer a la convocatoria correcta y estar activos, con idioma activo y cupo. Los nombres habituales de niveles aceptan escritura con o sin acento; aun así, conserva nombres uniformes al capturarlos.
+**Dónde:** **Oferta académica**. Usa búsqueda, filtros y paginación para localizar el grupo; abre solo el que necesitas.
+
+| Acción | Pasos y resultado |
+|---|---|
+| Editar | Cambia los datos y pulsa **Guardar cambios**. Se revisan cruces de profesor y aula; los días permitidos son lunes a sábado. |
+| Desactivar | Pulsa **Desactivar grupo**. Impide nuevas inscripciones y conserva alumnos y documentos. |
+| Activar | Pulsa **Activar grupo**. Vuelve a permitir inscripciones si la convocatoria, el idioma y el cupo lo permiten. |
+| Eliminar | Pulsa **Eliminar grupo**. Solo se permite si no tiene solicitudes; si ya tiene registros, desactívalo. |
+| Dar acceso al profesor | Abre **Asignar cuenta de profesor**, selecciona una cuenta activa con perfil Profesor y guarda. Escribir solo su nombre no da acceso. |
+
+**Resultado esperado:** la oferta refleja el cambio. Los nombres habituales de niveles aceptan escritura con o sin acento; conserva nombres uniformes al capturarlos.
 
 ### Revisar solicitudes y pagos
 
-1. Abre **Solicitudes y pagos** y elige **Pendientes**, **Aprobadas** o **Rechazadas**. Cada sección muestra su contador.
-2. Pulsa **Abrir revisión de pago** y luego el botón para abrir el comprobante adjunto.
-3. Revisa fecha, importe y archivo. Asigna grupo definitivo, horario y profesor antes de aprobar. En intensivo confirma el horario que corresponda.
-4. Guarda la aprobación o rechazo. Si rechazas, escribe observaciones claras: el alumno recibe el aviso y dispone de 48 horas desde ese rechazo para corregir.
+**Dónde:** **Solicitudes y pagos**.
 
-Una corrección enviada vuelve a **Pendientes**. Las solicitudes canceladas se muestran en **Rechazadas**, conservando su estado de cancelación. La revisión debe realizarse dentro de las 48 horas posteriores al envío.
+1. Elige **Pendientes**, **Aprobadas** o **Rechazadas**; cada sección muestra su contador.
+2. Pulsa **Abrir revisión de pago** y abre el comprobante adjunto.
+3. Revisa fecha, importe y archivo. Antes de aprobar, asigna grupo, horario y profesor definitivos; en intensivo confirma el horario correspondiente.
+4. Aprueba o rechaza y guarda. Si rechazas, explica qué debe corregirse; el alumno tendrá 48 horas desde ese momento.
 
-Para colocación, primero confirma la cita del examen. Después de aplicarlo, registra en **Resultados de colocación** el resultado y nivel asignado, hasta Avanzado 1. La inscripción al curso y su pago se revisan por separado. Publica un grupo con cupo para que el alumno pueda continuar al curso.
+**Resultado esperado:** el alumno recibe la resolución y, si está confirmado, puede descargar el comprobante. Una corrección enviada vuelve a **Pendientes**. Las canceladas aparecen en **Rechazadas** conservando su estado original. Revisa dentro de las 48 horas posteriores al envío.
 
-### Becas, permisos y registro de actividades
+### Publicar resultados de colocación
 
-- La resolución financiera de beca se aplica por alumno y convocatoria, únicamente a alumnos IPN que la solicitaron. Se refleja en el perfil y correo; una beca de curso no elimina cuotas de examen o trámites.
-- Desde **Perfiles y bitácora**, una cuenta con acceso completo administra perfiles y permisos. Los permisos se dividen en Configuración, Académicos, Financieros y Auditoría.
-- El registro de actividades permite eliminar solo las actividades de acceso habilitadas para selección. Pagos, becas, calificaciones, asignaciones y configuración están protegidos. La eliminación también queda registrada.
-- El contacto para dudas se edita en la configuración de CELEX.
+**Dónde:** **Resultados de colocación**, después de aplicar el examen.
 
-### Respaldos
+1. Identifica alumno, idioma, folio y nivel que solicitó.
+2. Registra resultado, nivel asignado hasta Avanzado 1 y observaciones.
+3. Guarda para publicar y notificar al alumno.
+4. Comprueba que exista un grupo activo con cupo para ese idioma y nivel, en la misma convocatoria. El alumno lo necesita para continuar al pago del curso.
 
-Entra a **Respaldos** para consultar si están activados, la fecha del último archivo y los respaldos disponibles. Con permiso de Configuración puedes pulsar **Ejecutar respaldo ahora** y descargarlo.
+**Resultado esperado:** el alumno consulta su resultado y puede continuar cuando exista oferta. La inscripción y el pago del curso se revisan por separado del examen.
 
-Para probar la programación semanal y recuperar información, sigue [la comprobación de respaldos](INSTALACION.md#comprobar-los-respaldos). Ver un archivo ZIP no demuestra por sí solo que la restauración funciona.
+### Becas, permisos, bitácora y respaldos
+
+| Tarea | Dónde y resultado |
+|---|---|
+| Resolver beca | **Usuarios, prioridad y becas**. Solo alumnos IPN que la solicitaron para esa convocatoria. La resolución se refleja en perfil y correo. La prioridad y el beneficio financiero son datos relacionados, pero se registran por separado. |
+| Asignar perfiles o permisos | **Perfiles y bitácora**, con acceso completo. Los permisos se dividen en Configuración, Académicos, Financieros y Auditoría. |
+| Eliminar actividades | En la bitácora, selecciona solo actividades de acceso habilitadas. Pagos, becas, calificaciones, asignaciones y configuración están protegidos. La eliminación también queda registrada. |
+| Hacer respaldo | **Respaldos → Ejecutar respaldo ahora**, con permiso de Configuración y respaldos activados. Para comprobar los semanales o restaurar, usa [Mantenimiento](INSTALACION.md#mantenimiento). |
+| Cambiar contacto | Configuración de contacto de CELEX. El teléfono y correo se muestran en el portal. |
 
 ## Profesor
 
-1. Inicia sesión con tu cuenta de perfil Profesor. Entrarás a **Mis grupos**.
-2. Revisa idioma, nivel, convocatoria, días y horario de los grupos asignados.
-3. En las convocatorias nuevas, los grupos se habilitan desde 48 horas antes del inicio de clases; las listas se habilitan después del cierre. Deben cumplirse ambas condiciones para consultar alumnos.
-4. Abre **Consultar alumnos y calificaciones**. La lista incluye solo inscripciones confirmadas, ordenadas por nombre.
-5. Registra calificaciones de curso de 0 a 100. El mínimo para acreditar es 80. Los resultados de colocación los publica administración desde su sección específica.
+**Dónde:** al iniciar sesión con perfil Profesor, en **Mis grupos**.
 
-Si no ves un grupo, pide al administrador que revise el perfil y la asignación de tu cuenta, además de las fechas de convocatoria. No crees otra cuenta para intentar obtener acceso.
+1. Revisa idioma, nivel, convocatoria, días y horario de los grupos asignados a tu cuenta.
+2. Abre **Consultar alumnos y calificaciones**.
+3. Consulta la lista de inscripciones confirmadas, ordenada por nombre.
+4. Registra calificaciones de curso entre 0 y 100; el mínimo para acreditar es 80. Administración publica los resultados de colocación en su apartado específico.
+
+**Resultado esperado:** solo puedes consultar y calificar tus grupos. En convocatorias nuevas los grupos se habilitan desde 48 horas antes del inicio de clases, y las listas después del cierre; ambas condiciones deben cumplirse para consultar alumnos.
 
 ## Cuotas
 
-Importes configurados inicialmente, en pesos mexicanos. Antes de pagar utiliza **la cuota calculada en tu solicitud**, que contempla tu clasificación y beca.
+Importes iniciales en pesos mexicanos. **Antes de pagar, utiliza la cuota calculada en tu solicitud**, que considera clasificación y beca.
 
 | Concepto | Importe |
 |---|---:|
-| Curso de alumno IPN activo | $620.00 |
-| Curso de público general o egresado | $1,280.00 |
+| Curso IPN activo | $620.00 |
+| Curso público general o egresado | $1,280.00 |
 | Examen de colocación | $150.00 |
 | Historial académico | $68.50 |
 | Constancia | $34.50 |
@@ -143,16 +182,16 @@ Importes configurados inicialmente, en pesos mexicanos. Antes de pagar utiliza *
 | Diploma IPN | $138.00 |
 | Diploma público general | $241.00 |
 
-## Problemas al usar el sistema
+## Problemas de uso
 
-| Problema | Qué revisar |
+| Me pasa esto… | Qué revisar |
 |---|---|
-| No llega el código | Correo capturado, spam y reenvío. Administración debe revisar el envío si persiste; un rechazo del servidor del destinatario necesita revisar el motivo del correo devuelto. |
-| No aparecen modalidades, horarios o grupos | Convocatoria habilitada y vigente; idioma y grupo activos; cupo; nivel compatible con el historial. Administración debe revisar la calificación o asignación cuando falte. |
-| No puedo pagar el curso tras colocación | Debe existir un grupo publicado con cupo del idioma y nivel asignado en la misma convocatoria. |
-| No aparece el comprobante final | La solicitud del curso debe estar confirmada. Abre el enlace con la cuenta titular; el resultado del examen es otro comprobante. |
-| Salí de la fila y cambió mi posición | Salir voluntariamente libera el lugar. Se conserva el folio, pero al volver se asigna nueva posición. |
-| El profesor no ve alumnos | Revisar asignación de su cuenta, cierre de convocatoria, habilitación 48 horas antes de clases e inscripciones confirmadas. |
-| El enlace público ya no abre | El equipo servidor, la aplicación y el túnel deben seguir activos. TryCloudflare cambia de enlace al reiniciarse. |
+| No llega el código | Correo capturado, spam y reenvío. Si persiste, administración debe revisar el envío y el motivo de cualquier correo devuelto. |
+| No aparecen opciones de inscripción | Convocatoria vigente y habilitada, grupo e idioma activos, cupo y nivel compatible. CELEX debe revisar la calificación o nivel autorizado cuando falte. |
+| No puedo pagar el curso tras el examen | Debe existir un grupo publicado con cupo del idioma y nivel asignado en la misma convocatoria. |
+| No aparece mi comprobante final | El curso debe estar confirmado. Abre la solicitud con la cuenta titular; el resultado del examen es otro documento. |
+| Cambió mi posición al salir y regresar | Salir voluntariamente libera el lugar; se conserva el folio y se asigna una nueva posición al volver. |
+| El profesor no ve alumnos | Revisar perfil, asignación de su cuenta, fechas de convocatoria e inscripciones confirmadas. |
+| El enlace público ya no abre | El servidor y el túnel deben seguir activos. Usa el último enlace que comparta el responsable. |
 
-Dudas: **celex0511@gmail.com** · **5537871513**, o los datos de contacto vigentes que muestre el portal.
+Dudas: **celex0511@gmail.com** o **5537871513**, salvo que el portal muestre datos de contacto actualizados.
