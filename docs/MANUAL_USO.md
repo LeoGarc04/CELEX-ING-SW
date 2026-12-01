@@ -1,6 +1,6 @@
 # Manual de uso de CELEX
 
-Actualizado el 1 de diciembre de 2026. Busca tu rol y abre la tarea que necesitas; no hace falta leer todo el manual. Si el sistema aún no está instalado, empieza por [Instalación](INSTALACION.md).
+Busca tu rol y abre la tarea que necesitas; no hace falta leer todo el manual. Si el sistema aún no está instalado, empieza por [Instalación](INSTALACION.md).
 
 ## Elige tu tarea
 

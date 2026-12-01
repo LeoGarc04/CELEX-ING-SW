@@ -1,6 +1,6 @@
 # Manual de instalación de CELEX
 
-Actualizado el 1 de diciembre de 2026. Sigue los pasos en orden si es una instalación nueva. Si ya funciona, ve a [Abrir CELEX otro día](#abrir-celex-otro-día). Para aprender a usarlo, consulta el [manual de uso](MANUAL_USO.md).
+Sigue los pasos en orden si es una instalación nueva. Si ya funciona, ve a [Abrir CELEX otro día](#abrir-celex-otro-día). Para aprender a usarlo, consulta el [manual de uso](MANUAL_USO.md).
 
 ## Índice
 
