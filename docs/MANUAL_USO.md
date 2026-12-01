@@ -153,7 +153,7 @@ Las secciones dependen de tus permisos. Si es la primera instalación, consulta 
 | Resolver beca | **Usuarios, prioridad y becas**. Solo alumnos IPN que la solicitaron para esa convocatoria. La resolución se refleja en perfil y correo. La prioridad y el beneficio financiero son datos relacionados, pero se registran por separado. |
 | Asignar perfiles o permisos | **Perfiles y bitácora**, con acceso completo. Los permisos se dividen en Configuración, Académicos, Financieros y Auditoría. |
 | Eliminar actividades | En la bitácora, selecciona solo actividades de acceso habilitadas. Pagos, becas, calificaciones, asignaciones y configuración están protegidos. La eliminación también queda registrada. |
-| Hacer respaldo | **Respaldos → Ejecutar respaldo ahora**, con permiso de Configuración y respaldos activados. Para comprobar los semanales o restaurar, usa [Mantenimiento](INSTALACION.md#mantenimiento). |
+| Hacer respaldo | **Respaldos → Ejecutar respaldo ahora**, con permiso de Configuración y respaldos activados. Los automáticos se programan los sábados a las 18:00, hora de Ciudad de México; el panel muestra la próxima ejecución y el tiempo restante. Para comprobar los semanales o restaurar, usa [Mantenimiento](INSTALACION.md#mantenimiento). |
 | Cambiar contacto | Configuración de contacto de CELEX. El teléfono y correo se muestran en el portal. |
 
 ## Profesor

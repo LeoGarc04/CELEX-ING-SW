@@ -188,6 +188,7 @@ En rutas Windows dentro de `.properties`, usa `/`, por ejemplo `C:/CELEX/storage
 
    ```properties
    celex.backup.enabled=true
+   celex.backup.cron=0 0 18 * * SAT
    celex.backup.database=celex
    celex.backup.directory=./backups
    ```
@@ -203,9 +204,9 @@ En rutas Windows dentro de `.properties`, usa `/`, por ejemplo `C:/CELEX/storage
 4. Reinicia, entra a **Respaldos** con permiso de Configuración y pulsa **Ejecutar respaldo ahora**.
 5. Descarga el archivo y comprueba `database.sql` y los documentos existentes en `documents/`.
 
-**Resultado esperado:** aparece un ZIP nuevo con fecha y tamaño. Esto comprueba el respaldo manual.
+**Resultado esperado:** aparece un ZIP nuevo con fecha y tamaño. Esto comprueba el respaldo manual. El panel muestra la próxima ejecución y una cuenta regresiva con el horario configurado.
 
-Para comprobar el semanal, deja CELEX, MySQL y el equipo activos el domingo a las **03:00, hora de Ciudad de México**. Después revisa que exista otro archivo y el mensaje `Respaldo semanal CELEX completado` en los mensajes del servidor. La ejecución manual no prueba la programación semanal.
+Para comprobar el semanal, deja CELEX, MySQL y el equipo activos el sábado a las **18:00, hora de Ciudad de México**. Después revisa que exista otro archivo y el mensaje `Respaldo semanal CELEX completado` en los mensajes del servidor. La ejecución manual no prueba la programación semanal.
 
 En un entorno de prueba puedes usar temporalmente `celex.backup.cron=0 */5 * * * *`, reiniciar y esperar la siguiente marca de cinco minutos. Después elimina ese ajuste y reinicia. No cambies el reloj del equipo ni presentes esta prueba como una semana completa.
 

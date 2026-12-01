@@ -53,7 +53,7 @@ public class BackupService {
     this.backups = Path.of(backups).toAbsolutePath().normalize();
   }
 
-  @Scheduled(cron = "${celex.backup.cron:0 0 3 * * SUN}", zone = "${celex.zone}")
+  @Scheduled(cron = "${celex.backup.cron}", zone = "${celex.zone}")
   public void weekly() {
     try {
       snapshot();

@@ -19,6 +19,7 @@ public class AdminController {
   private final PaymentService payments;
   private final PortalController portal;
   private final BackupCatalog backups;
+  @org.springframework.beans.factory.annotation.Autowired private BackupSchedule backupSchedule;
   private final ScholarshipService scholarships;
   private final TeacherService teacherService;
 
@@ -130,7 +131,12 @@ public class AdminController {
     }
     m.addAttribute("scholarshipApplicants",allowed(a,"FINANCIERO")?scholarships.applicants():List.of());
     boolean auditor = allowed(a, "AUDITORIA");
-    m.addAttribute("backupEnabled", (auditor || allowed(a, "CONFIGURACION")) && backups.enabled());
+    boolean backupEnabled = (auditor || allowed(a, "CONFIGURACION")) && backups.enabled();
+    m.addAttribute("backupEnabled", backupEnabled);
+    m.addAttribute("backupNextRun", backupEnabled ? backupSchedule.nextRun() : null);
+    m.addAttribute("backupServerNow", backupSchedule.now().toOffsetDateTime().toString());
+    m.addAttribute("backupScheduleLabel", backupSchedule.description());
+    m.addAttribute("backupZone", backupSchedule.zone());
     m.addAttribute(
         "backups", (auditor || allowed(a, "CONFIGURACION")) ? backups.list() : List.of());
     m.addAttribute("reportRequests", auditor ? reportRequests() : List.of());
