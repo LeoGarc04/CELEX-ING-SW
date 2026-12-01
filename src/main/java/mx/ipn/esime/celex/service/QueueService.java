@@ -9,7 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class QueueService {
-  public static final int ACTIVE_SLOTS = 10;
+  public static int activeSlots(Map<String, Object> call) {
+    return Math.max(1, Db.number(call, "capacidad_n_fila"));
+  }
   private final Db db;
   private final Clock clock;
   @org.springframework.beans.factory.annotation.Autowired private CallSettings settings;
@@ -111,6 +113,13 @@ public class QueueService {
   public void order(int call) {
     boolean managed = grouped(call);
     var c = db.one("SELECT * FROM convocatorias WHERE id_convocatoria=?", call);
+    var observed = now();
+    if (List.of("Borrador", "Cerrada").contains(c.get("estado"))
+        || !observed.isBefore(time(c.get("fecha_fin_fila")))) {
+      db.update("UPDATE fila_virtual SET estado_turno='Expirado',posicion_actual=0 WHERE id_convocatoria=?"
+          + " AND estado_turno IN ('En espera','Atendiendo')", call);
+      return;
+    }
     Map<String, Integer> assigned = new HashMap<>();
     int last = 0;
     if (managed)
@@ -145,7 +154,7 @@ public class QueueService {
     if (managed)
       for (var row : rows) {
         String key = "Número turno · " + call + " · " + row.get("id_usuario");
-        if (!assigned.containsKey(key) && !now().isBefore(releaseAt(c, row))) {
+        if (!assigned.containsKey(key) && !observed.isBefore(releaseAt(c, row))) {
           boolean isNew =
               row.get("prioridad_registrada") == null
                   ? !Rules.yes(row.get("tiene_historial"))
@@ -207,11 +216,12 @@ public class QueueService {
             "UPDATE fila_virtual SET posicion_actual=? WHERE id_turno=?",
             position,
             row.get("id_turno"));
-      boolean released = !managed || !now().isBefore(releaseAt(c, row));
-      String state = position <= ACTIVE_SLOTS && released ? "Atendiendo" : "En espera";
+      boolean released = !observed.isBefore(time(c.get("fecha_inicio_fila")))
+          && (!managed || !observed.isBefore(releaseAt(c, row)));
+      String state = position <= activeSlots(c) && released ? "Atendiendo" : "En espera";
       if (!state.equals(row.get("estado_turno")))
         db.update("UPDATE fila_virtual SET estado_turno=? WHERE id_turno=?", state, row.get("id_turno"));
-      if (managed && !now().isBefore(releaseAt(c, row))) {
+      if (managed && !observed.isBefore(releaseAt(c, row))) {
         String key = "Número turno · " + call + " · " + row.get("id_usuario");
         if (!assigned.containsKey(key)) {
           db.audit(Db.number(row, "id_usuario"), key, Integer.toString(++last));
@@ -236,7 +246,6 @@ public class QueueService {
       var t = existing.get(0);
       String state = (String) t.get("estado_turno");
       if ("Expirado".equals(state)) {
-        requireSpace(c, call);
         db.update(
             "UPDATE fila_virtual SET estado_turno='En espera',reserva_expira_en=?,fecha_ingreso=?"
                 + " WHERE id_turno=?",
@@ -248,7 +257,6 @@ public class QueueService {
       return (String) t.get("folio");
     }
 
-    requireSpace(c, call);
     var priorities =
         db.rows(
             "SELECT * FROM prioridades_usuario WHERE id_usuario=? ORDER BY id_prioridad DESC",
@@ -292,6 +300,19 @@ public class QueueService {
     return folio;
   }
 
+  @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
+  public void leave(int user, String folio) {
+    var initial = db.one("SELECT id_convocatoria FROM fila_virtual WHERE folio=? AND id_usuario=?", folio, user);
+    int call = Db.number(initial, "id_convocatoria");
+    lock(call);
+    var turn = db.one("SELECT * FROM fila_virtual WHERE folio=? AND id_usuario=? FOR UPDATE", folio, user);
+    if (!List.of("En espera", "Atendiendo").contains(turn.get("estado_turno"))) return;
+    if (!db.rows("SELECT id_solicitud FROM solicitudes_inscripcion WHERE folio=?", folio).isEmpty()) return;
+    db.update("UPDATE fila_virtual SET estado_turno='Expirado',posicion_actual=0,reserva_expira_en=NULL WHERE id_turno=?", turn.get("id_turno"));
+    order(call);
+    db.audit(user, "Salida voluntaria de fila", folio);
+  }
+
   public String newFolio() {
     String alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     var random = new java.security.SecureRandom();
@@ -299,18 +320,6 @@ public class QueueService {
     for (int digit = 0; digit < 8; digit++)
       candidate.append(alphabet.charAt(random.nextInt(alphabet.length())));
     return candidate.toString();
-  }
-
-  private void requireSpace(Map<String, Object> c, int call) {
-    int count =
-        Db.number(
-            db.one(
-                "SELECT COUNT(*) AS total FROM fila_virtual WHERE id_convocatoria=? AND"
-                    + " estado_turno IN ('En espera','Atendiendo')",
-                call),
-            "total");
-    if (count >= Db.number(c, "capacidad_n_fila"))
-      throw new IllegalArgumentException("La fila alcanzó su capacidad. Intenta más tarde.");
   }
 
   @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
@@ -323,7 +332,7 @@ public class QueueService {
     order(call);
     t = db.one("SELECT * FROM fila_virtual WHERE folio=? AND id_usuario=?", folio, user);
     if (List.of("En espera", "Atendiendo").contains(t.get("estado_turno"))) {
-      String state = Db.number(t, "posicion_actual") >= 1 && Db.number(t, "posicion_actual") <= ACTIVE_SLOTS && ready(t) ? "Atendiendo" : "En espera";
+      String state = (String) t.get("estado_turno");
       db.update(
           "UPDATE fila_virtual SET estado_turno=?,reserva_expira_en=? WHERE id_turno=?",
           state,
@@ -368,7 +377,22 @@ public class QueueService {
       result.put(
           "liberacion_en",
           releaseAt(c, result).atZone(clock.getZone()).toOffsetDateTime().toString());
-    } else result.put("sala_espera", false);
+    } else {
+      result.put("sala_espera", false);
+      result.put("liberacion_en", null);
+    }
+    boolean active = List.of("En espera", "Atendiendo").contains(result.get("estado_turno"));
+    String phase = !active ? "INACTIVO"
+        : now().isBefore(time(c.get("fecha_inicio_fila"))) ? "SALA_ESPERA"
+        : grouped(call) && (assigned == 0 || now().isBefore(releaseAt(c, result))) ? "ORGANIZANDO" : "FILA";
+    result.put("fase", phase);
+    result.put("posicion_visible", "FILA".equals(phase) ? result.get("posicion_actual") : null);
+    result.put("puede_continuar", "FILA".equals(phase) && "Atendiendo".equals(result.get("estado_turno"))
+        && Db.number(result, "posicion_actual") >= 1 && Db.number(result, "posicion_actual") <= activeSlots(c));
+    result.put("servidor_en", now().atZone(clock.getZone()).toOffsetDateTime().toString());
+    result.put("apertura_en", time(c.get("fecha_inicio_fila")).atZone(clock.getZone()).toOffsetDateTime().toString());
+    result.put("apertura_visible", time(c.get("fecha_inicio_fila")).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")) + " · " + clock.getZone());
+    result.put("cierre_en", time(c.get("fecha_fin_fila")).atZone(clock.getZone()).toOffsetDateTime().toString());
     result.put("agrupacion", grouped(call));
     result.put("tiene_prioridad", Db.number(result, "nivel_prioridad_calculado") > 1);
     result.put("numero_turno", assigned);

@@ -38,7 +38,7 @@ public class CallManagement {
         || !start.isBefore(end)
         || capacity < 1
         || capacity > 10000)
-      throw new IllegalArgumentException("Revisa nombre, fechas y capacidad.");
+      throw new IllegalArgumentException("Revisa nombre, fechas e inscripciones simultáneas.");
     var ids = sources == null ? List.<Integer>of() : sources.stream().distinct().sorted().toList();
     if (ids.isEmpty() && (initial == null || initial.getOrDefault("idioma", "").isBlank()))
       throw new IllegalArgumentException(

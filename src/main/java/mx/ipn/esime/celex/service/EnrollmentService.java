@@ -59,8 +59,8 @@ public class EnrollmentService {
     if (!existing.isEmpty()) return Db.number(existing.get(0), "id_solicitud");
     ages.require(user);
     turn = db.one("SELECT * FROM fila_virtual WHERE folio=? AND id_usuario=?", folio, user);
-    if (!List.of("En espera", "Atendiendo").contains(turn.get("estado_turno"))
-        || (Db.number(turn, "posicion_actual") < 1 || Db.number(turn, "posicion_actual") > QueueService.ACTIVE_SLOTS)
+    if (!"Atendiendo".equals(turn.get("estado_turno"))
+        || (Db.number(turn, "posicion_actual") < 1 || Db.number(turn, "posicion_actual") > QueueService.activeSlots(c))
         || !queue.ready(turn))
       throw new IllegalArgumentException("Todavía no es tu turno o tu reserva caducó.");
     var g =

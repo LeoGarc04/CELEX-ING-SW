@@ -16,7 +16,8 @@ public final class OrderedEnrollmentFilter
       HttpServletRequest request, HttpServletResponse response, FilterChain chain)
       throws ServletException, IOException {
     if (!request.getMethod().equals("POST")
-        || !request.getServletPath().matches("/fila/[^/]+/grupo")) {
+        || !(request.getServletPath().matches("/fila/[^/]+/(grupo|preferencia)")
+            || request.getServletPath().matches("/solicitud/[0-9]+/curso-colocacion"))) {
       chain.doFilter(request, response);
       return;
     }

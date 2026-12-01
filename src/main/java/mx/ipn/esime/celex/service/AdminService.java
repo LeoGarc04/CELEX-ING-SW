@@ -21,7 +21,7 @@ public class AdminService {
   public void call(int actor, String name, LocalDateTime start, LocalDateTime end, int capacity) {
     text(name, 100);
     if (!start.isBefore(end) || capacity < 1 || capacity > 10000)
-      throw new IllegalArgumentException("Revisa fechas y capacidad (1–10000)");
+      throw new IllegalArgumentException("Revisa fechas e inscripciones simultáneas (1–10000)");
     db.update(
         "INSERT INTO convocatorias(nombre,fecha_inicio_fila,fecha_fin_fila,capacidad_n_fila)"
             + " VALUES(?,?,?,?)",
@@ -40,7 +40,7 @@ public class AdminService {
     if (end == null) end = QueueService.time(original.get("fecha_fin_fila"));
     if (!start.isBefore(end))
       throw new IllegalArgumentException("El cierre debe ser posterior a la apertura");
-    if (capacity < 1 || capacity > 10000) throw new IllegalArgumentException("Capacidad inválida");
+    if (capacity < 1 || capacity > 10000) throw new IllegalArgumentException("Número de inscripciones simultáneas inválido (1–10000)");
     db.update(
         "UPDATE convocatorias SET capacidad_n_fila=?,estado=?,fecha_inicio_fila=?,fecha_fin_fila=?"
             + " WHERE id_convocatoria=?",
@@ -54,7 +54,7 @@ public class AdminService {
     db.audit(
         actor,
         "Configuración de convocatoria",
-        id + " · capacidad " + capacity + " · cerrada " + closed);
+        id + " · inscripciones simultáneas " + capacity + " · cerrada " + closed);
   }
 
   @Transactional
@@ -169,6 +169,20 @@ public class AdminService {
           "Grupo " + id + " · cambio de profesor registrado");
     }
     db.audit(actor, "Cambio de grupo", "Grupo " + id + " · " + time + " · cupo " + capacity);
+  }
+
+  @Transactional
+  public void setGroupActive(int actor, int id, boolean active) {
+    var original = db.one("SELECT * FROM grupos WHERE id_grupo=?", id);
+    db.one("SELECT * FROM convocatorias WHERE id_convocatoria=? FOR UPDATE", Db.number(original, "id_convocatoria"));
+    var group = db.one("SELECT * FROM grupos WHERE id_grupo=? FOR UPDATE", id);
+    if (active) {
+      editGroup(actor, id, (String) group.get("profesor"), (String) group.get("aula"),
+          (String) group.get("dias"), (String) group.get("horario"), Db.number(group, "cupo_total"), true);
+    } else {
+      db.update("UPDATE grupos SET estado='Inactivo' WHERE id_grupo=?", id);
+    }
+    db.audit(actor, active ? "Activación de grupo" : "Desactivación de grupo", "Grupo " + id);
   }
 
   @Transactional

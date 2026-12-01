@@ -71,7 +71,7 @@ public class LivePermissionsFilter extends OncePerRequestFilter {
       if (permissions.stream().anyMatch(x -> x.getAuthority().equals("USUARIO"))) {
         var active =
             db.rows(
-                "SELECT f.folio,f.estado_turno,f.posicion_actual FROM fila_virtual f JOIN"
+                "SELECT f.folio,f.estado_turno,f.posicion_actual,c.capacidad_n_fila FROM fila_virtual f JOIN"
                     + " convocatorias c ON c.id_convocatoria=f.id_convocatoria WHERE f.id_usuario=?"
                     + " AND f.estado_turno IN ('En espera','Atendiendo') AND f.reserva_expira_en>?"
                     + " AND c.estado<>'Cerrada' AND c.fecha_inicio_fila<=? AND c.fecha_fin_fila>?"
@@ -90,7 +90,7 @@ public class LivePermissionsFilter extends OncePerRequestFilter {
           boolean read = req.getMethod().equals("GET") || req.getMethod().equals("HEAD");
           boolean ready =
               "Atendiendo".equals(turn.get("estado_turno"))
-                  || (Db.number(turn, "posicion_actual") >= 1 && Db.number(turn, "posicion_actual") <= mx.ipn.esime.celex.service.QueueService.ACTIVE_SLOTS);
+                  || (Db.number(turn, "posicion_actual") >= 1 && Db.number(turn, "posicion_actual") <= mx.ipn.esime.celex.service.QueueService.activeSlots(turn));
           req.setAttribute("queue.focused", true);
           req.setAttribute("queue.path", queuePath);
           boolean allowed =
@@ -102,7 +102,7 @@ public class LivePermissionsFilter extends OncePerRequestFilter {
                       && db.rows("SELECT id_bitacora FROM bitacora_acciones WHERE accion=? LIMIT 1",
                               "Fecha nacimiento · " + rows.get(0).get("id_usuario")).isEmpty())
                   || (read && (path.equals(queuePath) || path.equals(queuePath + "/oferta")))
-                  || (req.getMethod().equals("POST") && path.equals(queuePath + "/latido"))
+                  || (req.getMethod().equals("POST") && (path.equals(queuePath + "/latido") || path.equals(queuePath + "/salir")))
                   || (ready
                       && ((read && path.equals(queuePath + "/grupos"))
                           || (req.getMethod().equals("POST")

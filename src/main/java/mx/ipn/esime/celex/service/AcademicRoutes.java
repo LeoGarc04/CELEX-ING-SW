@@ -31,7 +31,7 @@ public class AcademicRoutes {
         db.rows(
             "SELECT DISTINCT nivel FROM grupos WHERE id_idioma=? AND nivel NOT IN"
                 + " ('Colocación','Trámite')",
-            language)) values.add((String) row.get("nivel"));
+            language)) values.add(canonicalLevel((String) row.get("nivel")));
     return new ArrayList<>(values);
   }
 
@@ -41,6 +41,18 @@ public class AcademicRoutes {
             || (stage(level, List.of("Básico", "Intermedio", "Avanzado")) < 2)
             || level.equals("Avanzado 1"))
         .toList();
+  }
+
+  private static String canonicalLevel(String value) {
+    if (value == null) return null;
+    String normalized = java.text.Normalizer.normalize(value.trim(), java.text.Normalizer.Form.NFD)
+        .replaceAll("\\p{M}", "").replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+    for (String level : EnglishLevels.ALL) {
+      String candidate = java.text.Normalizer.normalize(level, java.text.Normalizer.Form.NFD)
+          .replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
+      if (candidate.equals(normalized)) return level;
+    }
+    return value.trim();
   }
 
   private static int stage(String value, List<String> stages) {
@@ -97,7 +109,7 @@ public class AcademicRoutes {
         result.put("nuevo", false);
         result.put("puedeCurso", false);
         result.put("via", "Continuación");
-        result.put("nivel", prior.get(0).get("nivel"));
+        result.put("nivel", canonicalLevel((String) prior.get(0).get("nivel")));
         result.put(
             "motivo",
             "Falta registrar la calificación o el nivel autorizado de tu curso anterior. Puedes"
@@ -106,7 +118,7 @@ public class AcademicRoutes {
     }
     if (!rows.isEmpty()) {
       var h = rows.get(0);
-      String current = (String) h.get("nivel_actual");
+      String current = canonicalLevel((String) h.get("nivel_actual"));
       result.put("nivel", current);
       if (!Rules.eligible(h)) {
         result.put("puedeCurso", false);
@@ -147,6 +159,6 @@ public class AcademicRoutes {
     var route = route(user, Db.number(group, "id_idioma"));
     if ("Colocación".equals(group.get("nivel"))) return true;
     return Rules.yes(route.get("puedeCurso"))
-        && Objects.equals(route.get("nivel"), group.get("nivel"));
+        && Objects.equals(route.get("nivel"), canonicalLevel((String) group.get("nivel")));
   }
 }

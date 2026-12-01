@@ -330,6 +330,15 @@ public class AdminController {
     return "redirect:/admin#oferta";
   }
 
+  @PostMapping("/grupos/{id}/estado")
+  @PreAuthorize("hasAuthority('ACADEMICO')")
+  String groupState(Authentication a, @PathVariable int id, @RequestParam boolean activo,
+      org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+    admin.setGroupActive(portal.user(a), id, activo);
+    flash.addFlashAttribute("success", activo ? "Grupo activado correctamente." : "Grupo desactivado. Sus inscripciones y documentos se conservaron.");
+    return "redirect:/admin#oferta";
+  }
+
   @PostMapping("/grupos/{id}/eliminar")
   @PreAuthorize("hasAuthority('ACADEMICO')")
   String deleteGroup(

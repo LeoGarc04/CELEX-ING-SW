@@ -13,6 +13,7 @@ public class StudentPortalService {
   private final Db db;
   private final Clock clock;
   @org.springframework.beans.factory.annotation.Autowired private AcademicRoutes routes;
+  @org.springframework.beans.factory.annotation.Autowired private CallSettings settings;
 
   public StudentPortalService(Db db, Clock clock) {
     this.db = db;
@@ -55,13 +56,14 @@ public class StudentPortalService {
     var events = new ArrayList<Event>();
     for (var call :
         db.rows(
-            "SELECT id_convocatoria,nombre,fecha_inicio_fila,fecha_fin_fila FROM convocatorias"
-                + " WHERE (fecha_inicio_fila>=? AND fecha_inicio_fila<?) OR (fecha_fin_fila>=? AND"
-                + " fecha_fin_fila<?) ORDER BY fecha_inicio_fila",
-            first.atStartOfDay(),
-            end.atStartOfDay(),
-            first.atStartOfDay(),
-            end.atStartOfDay())) {
+            "SELECT c.id_convocatoria,c.nombre,c.fecha_inicio_fila,c.fecha_fin_fila FROM convocatorias c"
+                + " WHERE c.estado<>'Borrador' AND ((c.estado<>'Cerrada' AND c.fecha_fin_fila>?)"
+                + " OR EXISTS(SELECT 1 FROM solicitudes_inscripcion s JOIN grupos g ON"
+                + " g.id_grupo=s.id_grupo WHERE g.id_convocatoria=c.id_convocatoria"
+                + " AND s.id_usuario=? AND s.estado_inscripcion='Confirmada'))"
+                + " ORDER BY c.fecha_inicio_fila",
+            LocalDateTime.now(clock),
+            user)) {
       add(
           events,
           QueueService.time(call.get("fecha_inicio_fila")),
@@ -76,6 +78,14 @@ public class StudentPortalService {
           "Cierre · " + call.get("nombre"),
           "/panel",
           "cierre",
+          first,
+          end);
+      add(
+          events,
+          settings.classes(Db.number(call, "id_convocatoria")),
+          "Inicio de clases · " + call.get("nombre"),
+          "/panel",
+          "clases",
           first,
           end);
     }

@@ -70,6 +70,61 @@ class WorkflowTest {
     reset(mail);
   }
 
+  @Test
+  void enrollmentAcceptsLegacyUnaccentedEntryLevelWithoutAllowingHigherLevels() {
+    int learner = student(1), c = call();
+    int language = db.id("INSERT INTO idiomas(nombre) VALUES('Italiano')");
+    int g = db.id("INSERT INTO grupos(id_convocatoria,id_idioma,nivel,modalidad,profesor,aula,dias,horario,cupo_total,cupo_disponible) VALUES(?,?,'Basico 1','Sabatino','Docente','101','6','08:30-14:00',1,1)", c, language);
+    assertTrue(enrollments.canEnroll(learner, db.one("SELECT * FROM grupos WHERE id_grupo=?", g)));
+    var higher = new HashMap<>(db.one("SELECT * FROM grupos WHERE id_grupo=?", g));
+    higher.put("nivel", "Basico 2");
+    assertFalse(enrollments.canEnroll(learner, higher));
+    assertEquals(List.of("Básico 1"), academicRoutes.levels(language));
+    int request = enrollments.select(learner, queue.join(learner, c), g);
+    assertEquals(g, Db.number(db.one("SELECT * FROM solicitudes_inscripcion WHERE id_solicitud=?", request), "id_grupo"));
+    assertEquals(0, Db.number(db.one("SELECT * FROM grupos WHERE id_grupo=?", g), "cupo_disponible"));
+  }
+
+  @Test
+  void simultaneousEnrollmentLimitCanChangeWithoutLimitingWaitingUsers() {
+    int actor = student(1), second = student(2), third = student(3), c = call();
+    int g = group(c, actor, 5);
+    admin.history(second, second, Db.number(db.one("SELECT * FROM grupos WHERE id_grupo=?", g), "id_idioma"), "Básico 1", null, 0, false);
+    db.update("UPDATE convocatorias SET capacidad_n_fila=1 WHERE id_convocatoria=?", c);
+    String first = queue.join(actor, c), next = queue.join(second, c), last = queue.join(third, c);
+    assertEquals("Atendiendo", queue.heartbeat(actor, first).get("estado_turno"));
+    assertEquals("En espera", queue.heartbeat(second, next).get("estado_turno"));
+    assertEquals("En espera", queue.heartbeat(third, last).get("estado_turno"));
+    assertThrows(IllegalArgumentException.class, () -> enrollments.select(second, next, g));
+    admin.configure(actor, c, 2, false, null, null);
+    assertEquals("Atendiendo", queue.heartbeat(second, next).get("estado_turno"));
+    assertEquals("En espera", queue.heartbeat(third, last).get("estado_turno"));
+    enrollments.select(second, next, g);
+    assertEquals("Atendiendo", queue.heartbeat(third, last).get("estado_turno"));
+  }
+
+  @Test
+  void groupActivationPreservesEnrollmentAndRequiresAcademicPermission() throws Exception {
+    int actor = student(1), c = call(), g = group(c, actor, 3);
+    int request = enrollments.select(actor, queue.join(actor, c), g);
+    admin.setGroupActive(actor, g, false);
+    assertTrue(enrollments.offers(actor, c).isEmpty());
+    assertEquals(2, Db.number(db.one("SELECT * FROM grupos WHERE id_grupo=?", g), "cupo_disponible"));
+    assertEquals(g, Db.number(db.one("SELECT * FROM solicitudes_inscripcion WHERE id_solicitud=?", request), "id_grupo"));
+    mvc.perform(post("/admin/grupos/" + g + "/estado").with(user("alumno1@example.invalid")).with(csrf()).param("activo", "true"))
+        .andExpect(status().isForbidden());
+    db.update("INSERT INTO roles_permisos(id_usuario,tipo_permiso) VALUES(?,'ADMIN')", actor);
+    mvc.perform(post("/admin/grupos/" + g + "/estado").with(user("alumno1@example.invalid")).with(csrf()).param("activo", "true"))
+        .andExpect(status().is3xxRedirection()).andExpect(flash().attributeExists("success"));
+    assertEquals(1, enrollments.offers(actor, c).size());
+    assertEquals(2, Db.number(db.one("SELECT * FROM grupos WHERE id_grupo=?", g), "cupo_disponible"));
+    admin.setGroupActive(actor, g, false);
+    int language = Db.number(db.one("SELECT * FROM grupos WHERE id_grupo=?", g), "id_idioma");
+    admin.group(actor, c, language, "Básico 1", "Sabatino", "Docente", "101", "6", "09:00-11:00", 3);
+    assertThrows(IllegalArgumentException.class, () -> admin.setGroupActive(actor, g, true));
+    assertEquals("Inactivo", db.one("SELECT * FROM grupos WHERE id_grupo=?", g).get("estado"));
+  }
+
   private int student(int n) {
     int id = db.id(
         "INSERT INTO"
@@ -87,7 +142,7 @@ class WorkflowTest {
   int call() {
     return db.id(
         "INSERT INTO convocatorias(nombre,fecha_inicio_fila,fecha_fin_fila,capacidad_n_fila)"
-            + " VALUES('Convocatoria',?,?,100)",
+            + " VALUES('Convocatoria',?,?,10)",
         LocalDateTime.now().minusDays(1),
         LocalDateTime.now().plusDays(1));
   }
@@ -394,8 +449,10 @@ class WorkflowTest {
     int actor=student(1), c=configuredCall(actor), g=group(c,actor,20);
     db.update("UPDATE grupos SET nivel='Introductorio' WHERE id_grupo=?",g);
     var users=new ArrayList<Integer>();var folios=new ArrayList<String>();
-    for(int n=2;n<=13;n++){int u=student(n);users.add(u);folios.add(queue.join(u,c));}
+    for(int n=2;n<=13;n++) users.add(student(n));
     db.update("INSERT INTO prioridades_usuario(id_usuario,es_becario,puntaje_beca) VALUES(?,TRUE,100)",users.get(11));
+    // Register priority before arrival; create accounts outside the five-second batch.
+    for (int u : users) folios.add(queue.join(u, c));
     mature(c);
     var active=new ArrayList<Integer>();var waiting=new ArrayList<Integer>();
     for(int n=0;n<users.size();n++){
@@ -1368,11 +1425,12 @@ class WorkflowTest {
   }
 
   @Test
-  void expiredQueueAndCapacity() {
+  void waitingQueueHasNoAdmissionLimitAndExpiredUsersCanRejoin() {
     int u = student(1), v = student(2), c = call();
     db.update("UPDATE convocatorias SET capacidad_n_fila=1 WHERE id_convocatoria=?", c);
     String folio = queue.join(u, c);
-    assertThrows(IllegalArgumentException.class, () -> queue.join(v, c));
+    String waiting = queue.join(v, c);
+    assertEquals("En espera", queue.heartbeat(v, waiting).get("estado_turno"));
     db.update(
         "UPDATE fila_virtual SET reserva_expira_en=? WHERE folio=?",
         LocalDateTime.now().minusMinutes(4),

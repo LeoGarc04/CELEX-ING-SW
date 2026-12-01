@@ -67,8 +67,7 @@ public class BackupService {
     if (!database.matches("[a-zA-Z0-9_]+") || !loginPath.matches("[a-zA-Z0-9_-]+"))
       throw new IllegalArgumentException("Configuración de respaldo inválida");
     Files.createDirectories(backups);
-    Files.setPosixFilePermissions(
-        backups, java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"));
+    protect(backups);
     Path stage = Files.createTempDirectory(backups, "snapshot-"),
         sql = stage.resolve("database.sql"),
         archive = stage.resolve("backup.zip");
@@ -79,10 +78,8 @@ public class BackupService {
         var uri = java.net.URI.create(jdbcUrl.substring(5));
         if (!"mysql".equals(uri.getScheme())) throw new IOException("Respaldo requiere MySQL");
         Path credentials = stage.resolve("client.cnf");
-        Files.createFile(
-            credentials,
-            java.nio.file.attribute.PosixFilePermissions.asFileAttribute(
-                java.nio.file.attribute.PosixFilePermissions.fromString("rw-------")));
+        Files.createFile(credentials);
+        protect(credentials);
         Files.writeString(
             credentials,
             "[client]\nhost="
@@ -122,8 +119,7 @@ public class BackupService {
       Path result =
           backups.resolve("celex-" + java.time.Instant.now().toString().replace(':', '-') + ".zip");
       Files.move(archive, result, StandardCopyOption.ATOMIC_MOVE);
-      Files.setPosixFilePermissions(
-          result, java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
+      protect(result);
       return result;
     } finally {
       try (var files = Files.walk(stage)) {
@@ -131,6 +127,23 @@ public class BackupService {
           Files.deleteIfExists(file);
       }
     }
+  }
+
+  private static void protect(Path path) throws IOException {
+    if (Files.getFileAttributeView(path, java.nio.file.attribute.PosixFileAttributeView.class) != null) {
+      Files.setPosixFilePermissions(path, java.nio.file.attribute.PosixFilePermissions.fromString(
+          Files.isDirectory(path) ? "rwx------" : "rw-------"));
+      return;
+    }
+    var acl = Files.getFileAttributeView(path, java.nio.file.attribute.AclFileAttributeView.class);
+    if (acl == null) throw new IOException("Guarda los respaldos en un disco con permisos privados (NTFS en Windows).");
+    var entry = java.nio.file.attribute.AclEntry.newBuilder()
+        .setType(java.nio.file.attribute.AclEntryType.ALLOW)
+        .setPrincipal(Files.getOwner(path))
+        .setPermissions(EnumSet.allOf(java.nio.file.attribute.AclEntryPermission.class));
+    if (Files.isDirectory(path)) entry.setFlags(java.nio.file.attribute.AclEntryFlag.FILE_INHERIT,
+        java.nio.file.attribute.AclEntryFlag.DIRECTORY_INHERIT);
+    acl.setAcl(List.of(entry.build()));
   }
 
   private static void add(ZipOutputStream zip, Path file, String name) throws IOException {

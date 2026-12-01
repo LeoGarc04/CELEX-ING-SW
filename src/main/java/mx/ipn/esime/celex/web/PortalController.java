@@ -135,6 +135,18 @@ public class PortalController {
     return "fila";
   }
 
+  @PostMapping("/fila/{folio}/salir")
+  String leaveQueue(Authentication a, @PathVariable String folio,
+      jakarta.servlet.http.HttpSession session,
+      org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+    Integer request = existingRequest(user(a), folio);
+    session.removeAttribute("queue.folio");
+    if (request != null) return "redirect:/solicitud/" + request;
+    queue.leave(user(a), folio);
+    flash.addFlashAttribute("message", "Saliste de la sala o fila. Puedes consultar el sistema y volver a entrar; recibirás una nueva posición con el mismo folio.");
+    return "redirect:/panel";
+  }
+
   @PostMapping("/fila/{folio}/latido")
   @ResponseBody
   Map<String, Object> heartbeat(
@@ -143,6 +155,12 @@ public class PortalController {
     if (request != null) {
       session.removeAttribute("queue.folio");
       return Map.of("solicitud_url", "/solicitud/" + request);
+    }
+    var call = db.one("SELECT c.* FROM convocatorias c JOIN fila_virtual f ON f.id_convocatoria=c.id_convocatoria"
+        + " WHERE f.folio=? AND f.id_usuario=?", folio, user(a));
+    if ("Cerrada".equals(queue.status(call))) {
+      session.removeAttribute("queue.folio");
+      return Map.of("fase", "CERRADA", "estado_turno", "Cerrada", "puede_continuar", false);
     }
     var turn = queue.heartbeat(user(a), folio);
     session.setAttribute("queue.folio", folio);

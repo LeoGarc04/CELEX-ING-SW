@@ -1,1 +1,43 @@
-<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head}"></head><body><header th:replace="~{layout :: header}"></header><div class="shell" th:classappend="${(!signedIn or queueFocused) ? 'user-layout' : ''}"><aside th:replace="~{layout :: sidebar}"></aside><main class="main"><div class="heading"><div><h1>Fila virtual de inscripción</h1><p>Tu posición se actualiza automáticamente. Mantén esta ventana abierta. Cuando llegue tu turno podrás continuar con tu inscripción.</p></div><span class="tag" data-state th:text="${turn.estado_turno}"></span></div><section class="notice" th:if="${turn.sala_espera}" data-wait-room th:attr="data-release=${turn.liberacion_en}"><b>Sala de espera</b><p>La selección se habilita después de ordenar las entradas de esta ventana de cinco segundos según su prioridad.</p><p data-release-countdown></p></section><div class="flow"><span class="done">Cuenta</span><span class="active">Fila</span><span>Grupo</span><span>Documentos</span><span>Confirmación</span></div><div id="queue" th:attr="data-folio=${turn.folio},data-batch=${turn.agrupacion}"><div class="queue-grid"><div class="queue-card"><p data-position-label th:text="${turn.sala_espera?'Posición provisional':'Posición actual'}">Posición actual</p><div class="queue-number" data-position th:text="${turn.posicion_actual}"></div><p data-priority th:hidden="${!turn.tiene_prioridad}">Tienes prioridad: <b data-priority-label th:text="${turn.prioridad_aplicada}"></b></p><p>Folio: <b th:text="${turn.folio_visible}"></b></p></div><div><section class="card"><div class="item"><b>Delante de ti</b><span class="queue-detail" data-ahead th:text="${turn.posicion_actual>0?turn.posicion_actual-1:0}"></span><span>aspirantes</span></div><div class="item"><b>Tiempo estimado</b><span data-estimate>Todavía no hay suficientes selecciones para calcularlo.</span></div><div class="notice warn">Si pierdes conexión, tu posición se conserva durante 3 minutos.</div><p data-network role="status"></p></section></div></div><div class="two" style="margin-top:18px"><section class="card"><h2>Requisitos</h2><div class="item"><b>Documentación</b><span>Ten a la mano tus datos de registro y el comprobante de pago.</span></div><div class="item"><b>Asignación académica</b><span>La oferta depende de tu historial y de las opciones de ingreso habilitadas por CELEX.</span></div></section><section class="card"><h2>Siguiente paso</h2><p class="muted">Cuando llegue tu turno podrás consultar la oferta disponible y continuar con tu inscripción.</p><a class="button" data-offers th:href="@{/fila/{f}/grupos(f=${turn.folio})}" th:hidden="${turn.estado_turno!='Atendiendo'}">Continuar con mi inscripción</a></section></div></div></main></div><footer th:replace="~{layout :: footer}"></footer></body></html>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<div class="shell" th:classappend="${(!signedIn or queueFocused) ? 'user-layout' : ''}">
+  <aside th:replace="~{layout :: sidebar}"></aside>
+  <main class="main">
+    <div class="heading"><div>
+      <h1 data-queue-title th:text="${turn.fase=='SALA_ESPERA'?'Sala de espera':(turn.fase=='ORGANIZANDO'?'Preparando tu lugar en la fila':'Fila virtual de inscripción')}"></h1>
+      <p data-queue-intro>Mantén esta ventana abierta. Tu acceso se actualizará automáticamente.</p>
+    </div><span class="tag" data-state th:text="${turn.fase=='SALA_ESPERA'?'Aún no abre':(turn.fase=='ORGANIZANDO'?'Organizando la fila':turn.estado_turno)}"></span></div>
+    <div id="queue" th:attr="data-folio=${turn.folio},data-batch=${turn.agrupacion},data-phase=${turn.fase},data-server-time=${turn.servidor_en},data-opening=${turn.apertura_en},data-closing=${turn.cierre_en},data-release=${turn.liberacion_en}">
+      <section class="card" data-wait-room th:hidden="${turn.fase!='SALA_ESPERA' and turn.fase!='ORGANIZANDO'}">
+        <p class="eyebrow">ANTES DE LA INSCRIPCIÓN</p>
+        <h2 data-wait-title th:text="${turn.fase=='SALA_ESPERA'?'Ya estás en la sala de espera':'Estamos organizando la fila'}"></h2>
+        <p data-wait-description th:text="${turn.fase=='SALA_ESPERA'?'La inscripción todavía no abre. Al llegar la hora pasarás automáticamente a la fila, sin volver a entrar.':'Estamos asignando las posiciones según las prioridades de inscripción.'}"></p>
+        <p>Apertura: <strong data-opening-label th:text="${turn.apertura_visible}"></strong></p>
+        <p class="queue-number" style="font-size:clamp(2rem,6vw,3.5rem)" data-release-countdown role="timer" aria-label="Tiempo restante"></p>
+        <p class="muted">Tu posición se mostrará cuando se haya organizado tu entrada. No necesitas recargar la página.</p>
+      </section>
+      <div class="queue-grid" data-active-queue th:hidden="${turn.fase!='FILA'}">
+        <div class="queue-card"><p>Posición actual</p><div class="queue-number" data-position th:text="${turn.posicion_visible}"></div></div>
+        <section class="card"><div class="item"><b>Delante de ti</b><span class="queue-detail" data-ahead th:text="${turn.posicion_visible!=null?turn.posicion_visible-1:0}"></span><span>aspirantes</span></div><div class="item"><b>Tiempo estimado</b><span data-estimate>Calculando tu espera.</span></div></section>
+      </div>
+      <section class="card" style="margin-top:18px">
+        <p>Folio: <strong th:text="${turn.folio_visible}"></strong></p>
+        <p data-priority th:hidden="${!turn.tiene_prioridad}">Tienes prioridad: <strong data-priority-label th:text="${turn.prioridad_aplicada}"></strong></p>
+        <p class="notice warn">Si pierdes conexión, conservamos tu lugar hasta por 3 minutos. La posición puede avanzar mientras esperas.</p>
+        <p data-network role="status" aria-live="polite"></p>
+        <div data-expired th:hidden="${turn.fase!='INACTIVO'}"><p>Tu reserva de espera venció. Puedes volver a entrar mientras la convocatoria esté abierta.</p><form method="post" th:action="@{/fila}"><input type="hidden" name="convocatoria" th:value="${turn.id_convocatoria}"><button>Volver a entrar</button></form></div>
+        <a href="/panel" data-closed-panel hidden>Volver a mi panel</a>
+      </section>
+      <section class="card" style="margin-top:18px" data-leave-queue th:hidden="${turn.fase=='INACTIVO'}">
+        <h2>Volver al sistema</h2><p>Puedes salir para consultar tu perfil y las demás secciones. Al salir pierdes tu lugar actual; si regresas, conservarás el folio y recibirás una nueva posición.</p>
+        <form method="post" th:action="@{/fila/{f}/salir(f=${turn.folio})}" data-confirm="¿Salir de la sala o fila? Perderás tu lugar actual. Si vuelves a entrar, conservarás el folio y recibirás una nueva posición."><button class="secondary" type="submit">Salir de la sala o fila y volver al panel</button></form>
+      </section>
+      <section class="card" style="margin-top:18px" data-next-step th:hidden="${turn.fase!='FILA'}"><h2>Siguiente paso</h2><p data-next-description th:text="${turn.puede_continuar?'Ya puedes elegir tu idioma, modalidad y horario.':'Cuando llegue tu turno podrás consultar las opciones disponibles y continuar con tu inscripción.'}"></p><a class="button" data-offers th:href="@{/fila/{f}/grupos(f=${turn.folio})}" th:hidden="${!turn.puede_continuar}">Continuar con mi inscripción</a></section>
+    </div>
+  </main>
+</div>
+<footer th:replace="~{layout :: footer}"></footer>
+</body></html>

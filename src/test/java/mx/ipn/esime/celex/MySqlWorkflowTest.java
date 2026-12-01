@@ -19,7 +19,7 @@ class MySqlWorkflowTest extends WorkflowTest {
   void managedWaitingRoom200() throws Exception {
     int c = call();
     db.update(
-        "UPDATE convocatorias SET capacidad_n_fila=200,fecha_inicio_fila=? WHERE id_convocatoria=?",
+        "UPDATE convocatorias SET capacidad_n_fila=3,fecha_inicio_fila=? WHERE id_convocatoria=?",
         java.time.LocalDateTime.now().plusMinutes(5),
         c);
     String hash = encoder.encode("ClaveSegura2026");
@@ -99,7 +99,7 @@ class MySqlWorkflowTest extends WorkflowTest {
                   "Número turno · " + c + " · %")
               .size());
       org.junit.jupiter.api.Assertions.assertEquals(
-          1,
+          3,
           db.rows(
                   "SELECT id_turno FROM fila_virtual WHERE id_convocatoria=? AND"
                       + " estado_turno='Atendiendo'",
@@ -113,7 +113,7 @@ class MySqlWorkflowTest extends WorkflowTest {
   @org.junit.jupiter.api.Test
   void load200() throws Exception {
     int c = call();
-    db.update("UPDATE convocatorias SET capacidad_n_fila=200 WHERE id_convocatoria=?", c);
+    db.update("UPDATE convocatorias SET capacidad_n_fila=3 WHERE id_convocatoria=?", c);
     String hash = encoder.encode("ClaveSegura2026");
     var users = new java.util.ArrayList<Integer>();
     for (int i = 0; i < 200; i++)

@@ -5,12 +5,14 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 import java.util.concurrent.*;
 import mx.ipn.esime.celex.config.OrderedEnrollmentFilter;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.mock.web.*;
 
 class OrderedEnrollmentFilterTest {
-  @Test
-  void arrivalOrderSurvivesContentionAndFailure() throws Exception {
+  @ParameterizedTest
+  @ValueSource(strings = {"/fila/folio/grupo", "/fila/folio/preferencia", "/solicitud/1/curso-colocacion"})
+  void arrivalOrderSurvivesContentionAndFailure(String path) throws Exception {
     var filter = new OrderedEnrollmentFilter();
     var order = Collections.synchronizedList(new ArrayList<Integer>());
     var failures = Collections.synchronizedList(new ArrayList<Throwable>());
@@ -21,8 +23,8 @@ class OrderedEnrollmentFilterTest {
             new Thread(
                 () -> {
                   try {
-                    var request = new MockHttpServletRequest("POST", "/fila/folio" + n + "/grupo");
-                    request.setServletPath("/fila/folio" + n + "/grupo");
+                    var request = new MockHttpServletRequest("POST", path);
+                    request.setServletPath(path);
                     filter.doFilter(
                         request,
                         new MockHttpServletResponse(),

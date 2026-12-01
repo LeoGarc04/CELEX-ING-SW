@@ -10,9 +10,11 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 public class AuthController {
   private final AccountService accounts;
+  private final mx.ipn.esime.celex.service.AgePolicy ages;
 
-  public AuthController(AccountService accounts) {
+  public AuthController(AccountService accounts, mx.ipn.esime.celex.service.AgePolicy ages) {
     this.accounts = accounts;
+    this.ages = ages;
   }
 
   @GetMapping("/")
@@ -43,6 +45,24 @@ public class AuthController {
       Model m,
       jakarta.servlet.http.HttpSession session,
       org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+    if (errors.hasFieldErrors("documentoValido")) {
+      String field = r.ipn() ? "boleta" : "curp";
+      errors.rejectValue(field, "identificador", errors.getFieldError("documentoValido").getDefaultMessage());
+    }
+    try {
+      ages.validate(r.fechaNacimiento());
+    } catch (IllegalArgumentException e) {
+      errors.rejectValue("fechaNacimiento", "edad", e.getMessage());
+    }
+    if (!errors.hasFieldErrors("correo") && !errors.hasFieldErrors("tipoRegistro")) {
+      try {
+        boolean institutional = "Comunidad IPN".equals(accounts.classify(r.correo()));
+        if (r.ipn() != institutional) errors.rejectValue("correo", "tipoCorreo",
+            r.ipn() ? "Usa tu correo institucional @alumno.ipn.mx." : "Selecciona alumno del IPN para usar el correo institucional.");
+      } catch (IllegalArgumentException e) {
+        errors.reject("registro", e.getMessage());
+      }
+    }
     if (errors.hasErrors()) return "registro";
     try {
       accounts.register(r);
